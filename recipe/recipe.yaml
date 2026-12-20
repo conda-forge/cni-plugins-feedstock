@@ -1,0 +1,65 @@
+schema_version: 1
+
+context:
+  version: "1.10.0"
+
+package:
+  name: cni-plugins
+  version: ${{ version }}
+
+source:
+  url: https://github.com/containernetworking/plugins/archive/v${{ version }}.tar.gz
+  sha256: 15a36f0a88e90704126d2d523a9704c4cab2439a4a19c9ac23961b31c2a311c6
+
+build:
+  number: 0
+  # The plugins configure Linux network namespaces; upstream only builds
+  # them for Linux (and a separate set for Windows).
+  skip: not linux
+
+requirements:
+  build:
+    # go.mod requires go >=1.26.8
+    - ${{ compiler('go') }}
+    - go-licenses
+
+tests:
+  - package_contents:
+      strict: true
+      files:
+        - lib/cni/bandwidth
+        - lib/cni/bridge
+        - lib/cni/dhcp
+        - lib/cni/dummy
+        - lib/cni/firewall
+        - lib/cni/host-device
+        - lib/cni/host-local
+        - lib/cni/ipvlan
+        - lib/cni/loopback
+        - lib/cni/macvlan
+        - lib/cni/portmap
+        - lib/cni/ptp
+        - lib/cni/sbr
+        - lib/cni/static
+        - lib/cni/tap
+        - lib/cni/tuning
+        - lib/cni/vlan
+        - lib/cni/vrf
+  - script:
+      - for p in "${PREFIX}"/lib/cni/*; do "${p}" 2>&1 | grep -F "plugin v${{ version }}"; done
+      - CNI_COMMAND=VERSION "${PREFIX}/lib/cni/bridge" | grep -F '"supportedVersions"'
+
+about:
+  homepage: https://www.cni.dev/plugins/
+  repository: https://github.com/containernetworking/plugins
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - license-files/
+  summary: Standard CNI network plugins, maintained by the containernetworking team.
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - mbargull
+    - sodre
