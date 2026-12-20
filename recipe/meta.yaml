@@ -1,4 +1,4 @@
-{% set version = "1.3.0" %}
+{% set version = "1.10.0" %}
 {% set cni_version = "1.0.1" %}
 
 
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/containernetworking/plugins/archive/v{{ version }}.tar.gz
-  sha256: f9871b9f6ccb51d2b264532e96521e44f926928f91434b56ce135c95becf2901
+  sha256: 15a36f0a88e90704126d2d523a9704c4cab2439a4a19c9ac23961b31c2a311c6
 
 build:
   skip: true  # [not linux]
