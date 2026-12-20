@@ -12,7 +12,7 @@ source:
   sha256: 15a36f0a88e90704126d2d523a9704c4cab2439a4a19c9ac23961b31c2a311c6
 
 build:
-  number: 0
+  number: 1
   # The plugins configure Linux network namespaces; upstream only builds
   # them for Linux (and a separate set for Windows).
   skip: not linux
